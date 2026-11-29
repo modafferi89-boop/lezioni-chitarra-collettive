@@ -430,7 +430,8 @@
       <p class="subtitle">
         Scegli il turno di <strong>Giovedì 10 dicembre 2026</strong> più adatto:
         <strong>Gruppo Ragazzi (ore 18:00)</strong> oppure <strong>Gruppo Adulti (ore 19:00)</strong>,
-        in diretta su Google Meet con tripla inquadratura e lavagna digitale, dispensa PDF e gruppo ristretto da <strong>8 partecipanti</strong>
+        in diretta su Google Meet con tripla inquadratura e lavagna digitale, dispensa PDF,
+        <strong>quorum a 8 iscritti</strong> e capienza massima di <strong>20 posti</strong>
         con pre-autorizzazione a rischio zero.
       </p>
     </header>
@@ -450,7 +451,7 @@
               <span class="formula-name">Lezione Collettiva Singola</span>
               <span class="formula-price">€ 12,90</span>
             </div>
-            <div class="formula-meta">Gio 10 dic ore 18:00 (60 min) · Google Meet · Max 8 iscritti</div>
+            <div class="formula-meta">Gio 10 dic ore 18:00 (60 min) · Google Meet · Quorum 8 · Max 20</div>
             <div class="live-pill" id="liveRagazzi">Disponibilità: caricamento...</div>
             <ul class="formula-points">
               <li>Partenza da zero o consolidamento delle basi tecniche e ritmiche</li>
@@ -478,11 +479,11 @@
               <span class="formula-name">Lezione Collettiva Singola</span>
               <span class="formula-price">€ 12,90</span>
             </div>
-            <div class="formula-meta">Gio 10 dic ore 19:00 (60 min) · Google Meet · Max 8 iscritti</div>
+            <div class="formula-meta">Gio 10 dic ore 19:00 (60 min) · Google Meet · Quorum 8 · Max 20</div>
             <div class="live-pill" id="liveAdulti">Disponibilità: caricamento...</div>
             <ul class="formula-points">
               <li>Programma chiaro su postura, ergonomia, accordatura, ritmica e primi brani</li>
-              <li>Gruppo ristretto (max 8 posti) con tripla inquadratura, lavagna digitale e dispensa PDF inclusa</li>
+              <li>Quorum 8 iscritti e max 20 posti con tripla inquadratura, lavagna digitale e dispensa PDF inclusa</li>
               <li>Pre-autorizzazione: addebito solo al raggiungimento di 8 iscritti entro 24h dall'avvio</li>
             </ul>
           </div>
@@ -496,9 +497,10 @@
     <section class="info-box">
       <h2>Come funziona la lezione collettiva online</h2>
       <ul>
-        <li><strong>Pre-autorizzazione a rischio zero (max 8 iscritti):</strong> l'importo di <strong>€ 12,90</strong> viene solo pre-autorizzato sulla carta e acquisito esclusivamente al raggiungimento di <strong>8 partecipanti</strong> entro 24 ore dall'avvio; altrimenti viene sbloccato gratis o decade entro 7 giorni.</li>
-        <li><strong>Zero ansia da prestazione:</strong> partiamo tutti dalle basi in un piccolo gruppo (max 8 iscritti), senza giudizi e con la dispensa PDF per esercitarti al tuo ritmo.</li>
-        <li><strong>Link Google Meet e dispensa PDF:</strong> al raggiungimento degli 8 iscritti viene confermato il turno con link Google Meet condiviso e dispensa PDF della lezione.</li>
+        <li><strong>Quorum 8 iscritti e capienza massima 20 posti:</strong> ogni gruppo si attiva al raggiungimento di <strong>8 iscritti</strong> e ha un tetto massimo di <strong>20 partecipanti</strong>.</li>
+        <li><strong>Pre-autorizzazione a rischio zero:</strong> l'importo di <strong>€ 12,90</strong> viene solo pre-autorizzato sulla carta e acquisito esclusivamente al raggiungimento di <strong>8 partecipanti</strong> entro 24 ore dall'avvio; altrimenti viene sbloccato gratis o decade entro 7 giorni.</li>
+        <li><strong>Zero ansia da prestazione:</strong> partiamo tutti dalle basi, senza giudizi e con la dispensa PDF per esercitarti al tuo ritmo.</li>
+        <li><strong>Link Google Meet e dispensa PDF:</strong> al raggiungimento del quorum viene confermato il turno con link Google Meet condiviso e dispensa PDF della lezione.</li>
         <li><strong>Supporto e info:</strong> per qualsiasi dubbio o paura prima di iscriverti puoi scrivere su WhatsApp al <strong>3802040875</strong>.</li>
       </ul>
     </section>
@@ -551,7 +553,8 @@
       adulti_gio_1900: "https://buy.stripe.com/8x2dRbfAo1TC52Xara9R600"
     };
 
-    const MAX_PARTECIPANTI = 8;
+    const QUORUM_ISCRITTI = 8;
+    const MAX_PARTECIPANTI = 20;
     const CHIAVE_STORAGE_ALLIEVO = "lezione_chitarra_ultimo_allievo";
 
     const liveRagazzi = document.getElementById("liveRagazzi");
@@ -619,23 +622,30 @@
     }
 
     function formattaDisponibilita(info, btnEl) {
-      if (!info) return `Disponibilità: ${MAX_PARTECIPANTI} / ${MAX_PARTECIPANTI} posti liberi`;
+      if (!info) {
+        return `Disponibilità: ${MAX_PARTECIPANTI} posti liberi su ${MAX_PARTECIPANTI} (-${QUORUM_ISCRITTI} al quorum di ${QUORUM_ISCRITTI})`;
+      }
 
-      const iscritti = typeof info.iscritti === "number"
-        ? info.iscritti
-        : (typeof info.posti_residui_max === "number" ? Math.max(0, MAX_PARTECIPANTI - info.posti_residui_max) : 0);
+      const residui = typeof info.posti_residui_max === "number"
+        ? Math.max(0, info.posti_residui_max)
+        : (typeof info.iscritti === "number" ? Math.max(0, MAX_PARTECIPANTI - info.iscritti) : MAX_PARTECIPANTI);
 
-      const residui = Math.max(0, MAX_PARTECIPANTI - iscritti);
-      const mancanti = Math.max(0, MAX_PARTECIPANTI - iscritti);
+      const iscritti = Math.max(0, MAX_PARTECIPANTI - residui);
+      const mancanti = Math.max(0, QUORUM_ISCRITTI - iscritti);
 
       if (residui <= 0 || info.completo) {
         if (btnEl) {
           btnEl.disabled = true;
-          btnEl.textContent = `Gruppo Completo (${MAX_PARTECIPANTI}/${MAX_PARTECIPANTI})`;
+          btnEl.textContent = `Turno Completo (${MAX_PARTECIPANTI}/${MAX_PARTECIPANTI})`;
         }
-        return `Disponibilità: Quorum raggiunto · Completo (${MAX_PARTECIPANTI} / ${MAX_PARTECIPANTI} posti)`;
+        return `Disponibilità: Completo (${MAX_PARTECIPANTI} / ${MAX_PARTECIPANTI} posti)`;
       }
-      return `Disponibilità: ${residui} posti liberi su ${MAX_PARTECIPANTI} (-${mancanti} al quorum di ${MAX_PARTECIPANTI})`;
+
+      if (mancanti === 0 || info.quorum_raggiunto) {
+        return `Disponibilità: Quorum raggiunto · ${residui} posti liberi su ${MAX_PARTECIPANTI}`;
+      }
+
+      return `Disponibilità: ${residui} posti liberi su ${MAX_PARTECIPANTI} (-${mancanti} al quorum di ${QUORUM_ISCRITTI})`;
     }
 
     async function aggiornaDisponibilitaLive() {
@@ -647,19 +657,19 @@
           liveRagazzi.textContent = formattaDisponibilita(data.gruppi.ragazzi_gio_1800, btnRagazzi);
           liveAdulti.textContent = formattaDisponibilita(infoAdulti, btnAdulti);
         } else {
-          liveRagazzi.textContent = `Disponibilità: ${MAX_PARTECIPANTI} / ${MAX_PARTECIPANTI} posti liberi`;
-          liveAdulti.textContent = `Disponibilità: ${MAX_PARTECIPANTI} / ${MAX_PARTECIPANTI} posti liberi`;
+          liveRagazzi.textContent = formattaDisponibilita(null, btnRagazzi);
+          liveAdulti.textContent = formattaDisponibilita(null, btnAdulti);
         }
       } catch (err) {
-        liveRagazzi.textContent = `Disponibilità: ${MAX_PARTECIPANTI} / ${MAX_PARTECIPANTI} posti liberi`;
-        liveAdulti.textContent = `Disponibilità: ${MAX_PARTECIPANTI} / ${MAX_PARTECIPANTI} posti liberi`;
+        liveRagazzi.textContent = formattaDisponibilita(null, btnRagazzi);
+        liveAdulti.textContent = formattaDisponibilita(null, btnAdulti);
       }
     }
 
     function apriPrenotazione(codiceGruppo, etichettaTurno) {
       gruppoInput.value = codiceGruppo;
       titoloModale.textContent = etichettaTurno;
-      sottotitoloModale.innerHTML = `Pre-autorizzazione <strong>€ 12,90</strong> (addebito solo con 8 iscritti entro 24h dall'avvio) · Codice: <code>${codiceGruppo}</code>`;
+      sottotitoloModale.innerHTML = `Pre-autorizzazione <strong>€ 12,90</strong> (addebito solo con ${QUORUM_ISCRITTI} iscritti entro 24h dall'avvio) · Codice: <code>${codiceGruppo}</code>`;
       boxEsito.className = "esito";
       boxEsito.textContent = "";
       caricaDatiSalvatiAllievo();
