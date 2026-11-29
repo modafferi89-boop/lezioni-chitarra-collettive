@@ -59,10 +59,10 @@
 
     .subtitle {
       margin: 0 auto;
-      max-width: 680px;
+      max-width: 720px;
       font-family: Arial, sans-serif;
       font-size: 15px;
-      line-height: 1.5;
+      line-height: 1.55;
       color: var(--ink-muted);
     }
 
@@ -253,15 +253,6 @@
       background: var(--gold-hover);
     }
 
-    .btn-dark {
-      background: var(--ink-dark);
-      color: #ffffff;
-    }
-
-    .btn-dark:hover {
-      opacity: 0.9;
-    }
-
     .btn-book:disabled {
       opacity: 0.6;
       cursor: not-allowed;
@@ -354,6 +345,7 @@
       margin: 0 0 12px;
       font-family: Arial, sans-serif;
       font-size: 13px;
+      line-height: 1.45;
       color: var(--ink-muted);
     }
 
@@ -433,12 +425,13 @@
 <body>
   <div class="container">
     <header class="hero">
-      <div class="eyebrow">Percorso di gruppo · Lezioni collettive online</div>
+      <div class="eyebrow">Percorso di gruppo · Lezioni collettive online · Avvio Giovedì 10 Dicembre 2026</div>
       <h1>Lezioni Collettive Online di Chitarra</h1>
       <p class="subtitle">
-        Scegli il turno del giovedì più adatto: <strong>Gruppo Ragazzi (ore 18:00)</strong>
-        oppure <strong>Gruppo Adulti (ore 19:15)</strong>, in diretta su Google Meet con doppia inquadratura,
-        quorum a 8 partecipanti e capienza massima di 20 posti.
+        Scegli il turno di <strong>Giovedì 10 dicembre 2026</strong> più adatto:
+        <strong>Gruppo Ragazzi (ore 18:00)</strong> oppure <strong>Gruppo Adulti (ore 19:00)</strong>,
+        in diretta su Google Meet con doppia inquadratura, dispensa PDF e gruppo ristretto da <strong>8 partecipanti</strong>
+        con pre-autorizzazione a rischio zero.
       </p>
     </header>
 
@@ -446,7 +439,7 @@
       <!-- COLONNA RAGAZZI -->
       <section class="group-col">
         <div class="group-banner">
-          <div class="group-tag">Giovedì · Ore 18:00 · Gruppo Ragazzi</div>
+          <div class="group-tag">Giovedì 10 Dicembre · Ore 18:00 · Gruppo Ragazzi</div>
           <h2 class="group-title">Collettiva Ragazzi</h2>
           <div class="group-code">Codice: <code>ragazzi_gio_1800</code></div>
         </div>
@@ -457,15 +450,15 @@
               <span class="formula-name">Lezione Collettiva Singola</span>
               <span class="formula-price">€ 12,90</span>
             </div>
-            <div class="formula-meta">Giovedì ore 18:00 (60 min) · Google Meet · Quorum 8 · Max 20</div>
+            <div class="formula-meta">Gio 10 dic ore 18:00 (60 min) · Google Meet · Max 8 iscritti</div>
             <div class="live-pill" id="liveRagazzi">Disponibilità: caricamento...</div>
             <ul class="formula-points">
               <li>Partenza da zero o consolidamento delle basi tecniche e ritmiche</li>
-              <li>Doppia inquadratura su Google Meet con correzione dal vivo di postura e dita</li>
-              <li>Attivazione al raggiungimento di 8 iscritti con link Meet condiviso</li>
+              <li>Doppia inquadratura su Google Meet con correzione dal vivo di postura e dita + dispensa PDF</li>
+              <li>Pre-autorizzazione: addebito solo al raggiungimento di 8 iscritti entro 24h dall'avvio</li>
             </ul>
           </div>
-          <button type="button" class="btn-book btn-gold" id="btnRagazzi" onclick="apriPrenotazione('ragazzi_gio_1800', 'Collettiva Ragazzi (Gio 18:00)')">
+          <button type="button" class="btn-book btn-gold" id="btnRagazzi" onclick="apriPrenotazione('ragazzi_gio_1800', 'Collettiva Ragazzi · 10 Dic ore 18:00')">
             Prenota Lezione Ragazzi<br /><span class="price-nowrap">(€ 12,90)</span>
           </button>
         </div>
@@ -474,9 +467,9 @@
       <!-- COLONNA ADULTI -->
       <section class="group-col">
         <div class="group-banner">
-          <div class="group-tag">Giovedì · Ore 19:15 · Gruppo Adulti</div>
+          <div class="group-tag">Giovedì 10 Dicembre · Ore 19:00 · Gruppo Adulti</div>
           <h2 class="group-title">Collettiva Adulti</h2>
-          <div class="group-code">Codice: <code>adulti_gio_1915</code></div>
+          <div class="group-code">Codice: <code>adulti_gio_1900</code></div>
         </div>
 
         <div class="formula-card">
@@ -485,15 +478,15 @@
               <span class="formula-name">Lezione Collettiva Singola</span>
               <span class="formula-price">€ 12,90</span>
             </div>
-            <div class="formula-meta">Giovedì ore 19:15 (60 min) · Google Meet · Quorum 8 · Max 20</div>
+            <div class="formula-meta">Gio 10 dic ore 19:00 (60 min) · Google Meet · Max 8 iscritti</div>
             <div class="live-pill" id="liveAdulti">Disponibilità: caricamento...</div>
             <ul class="formula-points">
               <li>Programma chiaro su postura, ergonomia, accordatura, ritmica e primi brani</li>
-              <li>Classe a numero chiuso (max 20 posti) con confronto e guida passo dopo passo</li>
-              <li>Attivazione al raggiungimento di 8 iscritti con link Meet condiviso</li>
+              <li>Gruppo ristretto (max 8 posti) con doppia cam e dispensa PDF inclusa</li>
+              <li>Pre-autorizzazione: addebito solo al raggiungimento di 8 iscritti entro 24h dall'avvio</li>
             </ul>
           </div>
-          <button type="button" class="btn-book btn-gold" id="btnAdulti" onclick="apriPrenotazione('adulti_gio_1915', 'Collettiva Adulti (Gio 19:15)')">
+          <button type="button" class="btn-book btn-gold" id="btnAdulti" onclick="apriPrenotazione('adulti_gio_1900', 'Collettiva Adulti · 10 Dic ore 19:00')">
             Prenota Lezione Adulti<br /><span class="price-nowrap">(€ 12,90)</span>
           </button>
         </div>
@@ -503,8 +496,8 @@
     <section class="info-box">
       <h2>Come funziona la lezione collettiva online</h2>
       <ul>
-        <li><strong>Quorum e capienza:</strong> ogni gruppo si attiva al raggiungimento di <strong>8 iscritti</strong> e ha un tetto massimo di <strong>20 partecipanti</strong> per garantire qualità e attenzione.</li>
-        <li><strong>Link Google Meet automatico:</strong> al raggiungimento del quorum viene generato l'evento su Google Calendar con il link Meet condiviso per tutti gli iscritti del turno.</li>
+        <li><strong>Pre-autorizzazione a rischio zero (max 8 iscritti):</strong> l'importo di <strong>€ 12,90</strong> viene solo pre-autorizzato sulla carta e acquisito esclusivamente al raggiungimento di <strong>8 partecipanti</strong> entro 24 ore dall'avvio; altrimenti viene sbloccato gratis o decade entro 7 giorni.</li>
+        <li><strong>Link Google Meet e dispensa PDF:</strong> al raggiungimento degli 8 iscritti viene confermato il turno con link Google Meet condiviso e dispensa PDF della lezione.</li>
         <li><strong>Supporto e info:</strong> per qualsiasi dubbio prima o dopo la prenotazione puoi scrivere su WhatsApp al <strong>3802040875</strong>.</li>
       </ul>
     </section>
@@ -517,7 +510,7 @@
         <h2 class="modal-title" id="titoloModale">Prenota il tuo posto</h2>
         <button type="button" class="modal-close" onclick="chiudiPrenotazione()" aria-label="Chiudi">&times;</button>
       </div>
-      <p class="modal-sub" id="sottotitoloModale">Quota singola lezione: € 12,90 · Codice gruppo: <code>adulti_gio_1915</code></p>
+      <p class="modal-sub" id="sottotitoloModale">Pre-autorizzazione € 12,90 (addebito solo con 8 iscritti entro 24h dall'avvio) · Codice: <code>adulti_gio_1900</code></p>
 
       <div class="saved-bar" id="barraDatiSalvati">
         <span>Dati dell'ultima prenotazione compilati in automatico.</span>
@@ -525,7 +518,7 @@
       </div>
 
       <form id="formPrenotazione">
-        <input type="hidden" id="gruppoSelezionato" value="adulti_gio_1915" />
+        <input type="hidden" id="gruppoSelezionato" value="adulti_gio_1900" />
 
         <div class="field">
           <label for="nome">Nome e Cognome</label>
@@ -542,7 +535,7 @@
           <input type="tel" id="cellulare" name="tel" autocomplete="tel" placeholder="Es. 3802040875" required />
         </div>
 
-        <button type="submit" class="btn-book btn-gold" id="btnConferma">Procedi al pagamento<br /><span class="price-nowrap">(€ 12,90)</span></button>
+        <button type="submit" class="btn-book btn-gold" id="btnConferma">Procedi alla pre-autorizzazione<br /><span class="price-nowrap">(€ 12,90)</span></button>
       </form>
 
       <div class="esito" id="boxEsito"></div>
@@ -554,9 +547,10 @@
 
     const STRIPE_LINKS = {
       ragazzi_gio_1800: "https://buy.stripe.com/4gM4gB87W8i00MH8j29R607",
-      adulti_gio_1915: "https://buy.stripe.com/8x2dRbfAo1TC52Xara9R600"
+      adulti_gio_1900: "https://buy.stripe.com/8x2dRbfAo1TC52Xara9R600"
     };
 
+    const MAX_PARTECIPANTI = 8;
     const CHIAVE_STORAGE_ALLIEVO = "lezione_chitarra_ultimo_allievo";
 
     const liveRagazzi = document.getElementById("liveRagazzi");
@@ -624,18 +618,23 @@
     }
 
     function formattaDisponibilita(info, btnEl) {
-      if (!info) return "Disponibilità: posti aperti (max 20)";
-      if (info.completo) {
+      if (!info) return `Disponibilità: ${MAX_PARTECIPANTI} / ${MAX_PARTECIPANTI} posti liberi`;
+
+      const iscritti = typeof info.iscritti === "number"
+        ? info.iscritti
+        : (typeof info.posti_residui_max === "number" ? Math.max(0, MAX_PARTECIPANTI - info.posti_residui_max) : 0);
+
+      const residui = Math.max(0, MAX_PARTECIPANTI - iscritti);
+      const mancanti = Math.max(0, MAX_PARTECIPANTI - iscritti);
+
+      if (residui <= 0 || info.completo) {
         if (btnEl) {
           btnEl.disabled = true;
-          btnEl.textContent = "Turno Completo (20/20)";
+          btnEl.textContent = `Gruppo Completo (${MAX_PARTECIPANTI}/${MAX_PARTECIPANTI})`;
         }
-        return "Disponibilità: Completo (20 / 20 posti)";
+        return `Disponibilità: Quorum raggiunto · Completo (${MAX_PARTECIPANTI} / ${MAX_PARTECIPANTI} posti)`;
       }
-      if (info.quorum_raggiunto) {
-        return `Disponibilità: Quorum raggiunto · ${info.posti_residui_max} posti liberi su 20`;
-      }
-      return `Disponibilità: ${info.posti_residui_max} posti liberi su 20 (-${info.mancanti_quorum} al quorum di 8)`;
+      return `Disponibilità: ${residui} posti liberi su ${MAX_PARTECIPANTI} (-${mancanti} al quorum di ${MAX_PARTECIPANTI})`;
     }
 
     async function aggiornaDisponibilitaLive() {
@@ -643,22 +642,23 @@
         const res = await fetch(WEB_APP_URL, { method: "GET" });
         const data = await res.json();
         if (data && data.ok && data.gruppi) {
+          const infoAdulti = data.gruppi.adulti_gio_1900 || data.gruppi.adulti_gio_1915;
           liveRagazzi.textContent = formattaDisponibilita(data.gruppi.ragazzi_gio_1800, btnRagazzi);
-          liveAdulti.textContent = formattaDisponibilita(data.gruppi.adulti_gio_1915, btnAdulti);
+          liveAdulti.textContent = formattaDisponibilita(infoAdulti, btnAdulti);
         } else {
-          liveRagazzi.textContent = "Disponibilità: posti aperti (max 20)";
-          liveAdulti.textContent = "Disponibilità: posti aperti (max 20)";
+          liveRagazzi.textContent = `Disponibilità: ${MAX_PARTECIPANTI} / ${MAX_PARTECIPANTI} posti liberi`;
+          liveAdulti.textContent = `Disponibilità: ${MAX_PARTECIPANTI} / ${MAX_PARTECIPANTI} posti liberi`;
         }
       } catch (err) {
-        liveRagazzi.textContent = "Disponibilità: posti aperti (max 20)";
-        liveAdulti.textContent = "Disponibilità: posti aperti (max 20)";
+        liveRagazzi.textContent = `Disponibilità: ${MAX_PARTECIPANTI} / ${MAX_PARTECIPANTI} posti liberi`;
+        liveAdulti.textContent = `Disponibilità: ${MAX_PARTECIPANTI} / ${MAX_PARTECIPANTI} posti liberi`;
       }
     }
 
     function apriPrenotazione(codiceGruppo, etichettaTurno) {
       gruppoInput.value = codiceGruppo;
       titoloModale.textContent = etichettaTurno;
-      sottotitoloModale.innerHTML = `Quota singola lezione: <strong>€ 12,90</strong> · Codice: <code>${codiceGruppo}</code>`;
+      sottotitoloModale.innerHTML = `Pre-autorizzazione <strong>€ 12,90</strong> (addebito solo con 8 iscritti entro 24h dall'avvio) · Codice: <code>${codiceGruppo}</code>`;
       boxEsito.className = "esito";
       boxEsito.textContent = "";
       caricaDatiSalvatiAllievo();
@@ -735,7 +735,7 @@
           "<strong>Errore temporaneo di invio.</strong> Riprova tra qualche secondo o scrivimi su WhatsApp al <strong>3802040875</strong>.";
       } finally {
         btnConferma.disabled = false;
-        btnConferma.innerHTML = 'Procedi al pagamento<br /><span class="price-nowrap">(€ 12,90)</span>';
+        btnConferma.innerHTML = 'Procedi alla pre-autorizzazione<br /><span class="price-nowrap">(€ 12,90)</span>';
       }
     });
 
