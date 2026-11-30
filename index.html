@@ -585,11 +585,30 @@
     const boxEsito = document.getElementById("boxEsito");
 
     function tracciaEventoGA4(nomeEvento, parametri) {
-      try {
-        if (typeof gtag === "function") {
-          gtag("event", nomeEvento, parametri || {});
+      return new Promise((resolve) => {
+        let risolto = false;
+        const completa = () => {
+          if (!risolto) {
+            risolto = true;
+            resolve();
+          }
+        };
+
+        try {
+          if (typeof gtag === "function") {
+            gtag("event", nomeEvento, {
+              ...(parametri || {}),
+              transport_type: "beacon",
+              event_callback: completa
+            });
+            setTimeout(completa, 600);
+          } else {
+            completa();
+          }
+        } catch (e) {
+          completa();
         }
-      } catch (e) {}
+      });
     }
 
     function caricaDatiSalvatiAllievo() {
@@ -731,11 +750,10 @@
 
       salvaDatiAllievo(nome, email, cellulare);
 
-      tracciaEventoGA4("avvio_preautorizzazione", {
+      const eventoGA4Promise = tracciaEventoGA4("avvio_preautorizzazione", {
         gruppo: gruppo,
         currency: "EUR",
-        value: 12.90,
-        transport_type: "beacon"
+        value: 12.90
       });
 
       const payload = {
@@ -748,36 +766,32 @@
         importo: 12.90
       };
 
-      try {
-        await fetch(WEB_APP_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
+      const invioRegistroPromise = fetch(WEB_APP_URL, {
+        method: "POST",
+        mode: "no-cors",
+        keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
 
-        const linkStripe = STRIPE_LINKS[gruppo];
-        if (linkStripe) {
-          const parsedUrl = new URL(linkStripe);
-          if (parsedUrl.protocol === "https:") {
-            window.location.href = costruisciUrlStripe(linkStripe, nome, email, cellulare);
-            return;
-          }
+      await Promise.all([eventoGA4Promise, invioRegistroPromise]);
+
+      const linkStripe = STRIPE_LINKS[gruppo];
+      if (linkStripe) {
+        const parsedUrl = new URL(linkStripe);
+        if (parsedUrl.protocol === "https:") {
+          window.location.href = costruisciUrlStripe(linkStripe, nome, email, cellulare);
+          return;
         }
-
-        boxEsito.className = "esito show";
-        boxEsito.innerHTML =
-          "<strong>Prenotazione registrata!</strong><br />" +
-          "Il tuo posto è stato inserito nel registro.";
-        setTimeout(aggiornaDisponibilitaLive, 1500);
-      } catch (err) {
-        boxEsito.className = "esito show";
-        boxEsito.innerHTML =
-          "<strong>Errore temporaneo di invio.</strong> Riprova tra qualche secondo o scrivimi su WhatsApp al <strong>3802040875</strong>.";
-      } finally {
-        btnConferma.disabled = false;
-        btnConferma.innerHTML = 'Procedi alla pre-autorizzazione<br /><span class="price-nowrap">(€ 12,90)</span>';
       }
+
+      boxEsito.className = "esito show";
+      boxEsito.innerHTML =
+        "<strong>Prenotazione registrata!</strong><br />" +
+        "Il tuo posto è stato inserito nel registro.";
+      setTimeout(aggiornaDisponibilitaLive, 1500);
+      btnConferma.disabled = false;
+      btnConferma.innerHTML = 'Procedi alla pre-autorizzazione<br /><span class="price-nowrap">(€ 12,90)</span>';
     });
 
     aggiornaDisponibilitaLive();
