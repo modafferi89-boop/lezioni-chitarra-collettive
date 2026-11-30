@@ -10,6 +10,26 @@
 
     gtag('config', 'G-F7XEZ0S57F');
   </script>
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1227562046248659');
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+         src="https://www.facebook.com/tr?id=1227562046248659&ev=PageView&noscript=1" />
+  </noscript>
+  <!-- End Meta Pixel Code -->
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lezioni Collettive Online di Chitarra</title>
@@ -611,6 +631,29 @@
       });
     }
 
+    function tracciaEventoMeta(nomeEvento, parametri) {
+      return new Promise((resolve) => {
+        let risolto = false;
+        const completa = () => {
+          if (!risolto) {
+            risolto = true;
+            resolve();
+          }
+        };
+
+        try {
+          if (typeof fbq === "function") {
+            fbq("trackCustom", nomeEvento, parametri || {});
+            setTimeout(completa, 350);
+          } else {
+            completa();
+          }
+        } catch (e) {
+          completa();
+        }
+      });
+    }
+
     function caricaDatiSalvatiAllievo() {
       try {
         const raw = localStorage.getItem(CHIAVE_STORAGE_ALLIEVO);
@@ -713,10 +756,12 @@
       modale.classList.add("open");
       modale.setAttribute("aria-hidden", "false");
 
-      tracciaEventoGA4("click_prenota", {
+      const dettagliClick = {
         gruppo: codiceGruppo,
         turno: etichettaTurno
-      });
+      };
+      tracciaEventoGA4("click_prenota", dettagliClick);
+      tracciaEventoMeta("click_prenota", dettagliClick);
     }
 
     function chiudiPrenotazione() {
@@ -750,11 +795,14 @@
 
       salvaDatiAllievo(nome, email, cellulare);
 
-      const eventoGA4Promise = tracciaEventoGA4("avvio_preautorizzazione", {
+      const parametriPreautorizzazione = {
         gruppo: gruppo,
         currency: "EUR",
         value: 12.90
-      });
+      };
+
+      const eventoGA4Promise = tracciaEventoGA4("avvio_preautorizzazione", parametriPreautorizzazione);
+      const eventoMetaPromise = tracciaEventoMeta("avvio_preautorizzazione", parametriPreautorizzazione);
 
       const payload = {
         nome: nome,
@@ -774,7 +822,7 @@
         body: JSON.stringify(payload)
       }).catch(() => {});
 
-      await Promise.all([eventoGA4Promise, invioRegistroPromise]);
+      await Promise.all([eventoGA4Promise, eventoMetaPromise, invioRegistroPromise]);
 
       const linkStripe = STRIPE_LINKS[gruppo];
       if (linkStripe) {
