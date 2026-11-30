@@ -129,6 +129,7 @@
       flex-direction: column;
       gap: 16px;
       min-width: 0;
+      scroll-margin-top: 24px;
     }
 
     .group-banner {
@@ -447,7 +448,7 @@
 
     <main class="grid-groups">
       <!-- COLONNA RAGAZZI -->
-      <section class="group-col">
+      <section class="group-col" id="ragazzi">
         <div class="group-banner">
           <div class="group-tag">Giovedì 10 Dicembre · Ore 18:00 · Gruppo Ragazzi</div>
           <h2 class="group-title">Collettiva Ragazzi</h2>
@@ -475,7 +476,7 @@
       </section>
 
       <!-- COLONNA ADULTI -->
-      <section class="group-col">
+      <section class="group-col" id="adulti">
         <div class="group-banner">
           <div class="group-tag">Giovedì 10 Dicembre · Ore 19:00 · Gruppo Adulti</div>
           <h2 class="group-title">Collettiva Adulti</h2>
@@ -583,6 +584,14 @@
     const btnConferma = document.getElementById("btnConferma");
     const boxEsito = document.getElementById("boxEsito");
 
+    function tracciaEventoGA4(nomeEvento, parametri) {
+      try {
+        if (typeof gtag === "function") {
+          gtag("event", nomeEvento, parametri || {});
+        }
+      } catch (e) {}
+    }
+
     function caricaDatiSalvatiAllievo() {
       try {
         const raw = localStorage.getItem(CHIAVE_STORAGE_ALLIEVO);
@@ -684,6 +693,11 @@
       caricaDatiSalvatiAllievo();
       modale.classList.add("open");
       modale.setAttribute("aria-hidden", "false");
+
+      tracciaEventoGA4("click_prenota", {
+        gruppo: codiceGruppo,
+        turno: etichettaTurno
+      });
     }
 
     function chiudiPrenotazione() {
@@ -716,6 +730,13 @@
       const cellulare = cellulareInput.value.trim();
 
       salvaDatiAllievo(nome, email, cellulare);
+
+      tracciaEventoGA4("avvio_preautorizzazione", {
+        gruppo: gruppo,
+        currency: "EUR",
+        value: 12.90,
+        transport_type: "beacon"
+      });
 
       const payload = {
         nome: nome,
